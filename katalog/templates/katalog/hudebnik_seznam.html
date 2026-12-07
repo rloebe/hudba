@@ -6,6 +6,18 @@
 <h2>Hudebníci</h2>
 <p><a href="{% url 'hudebnik_novy' %}">Přidat hudebníka</a></p>
 
+<form method="get">
+    <input type="text" name="hledat" value="{{ hledat }}" placeholder="Hledat podle jména">
+    <select name="zanr">
+        <option value="">Všechny žánry</option>
+        {% for z in zanry %}
+        <option value="{{ z }}" {% if z == vybrany_zanr %}selected{% endif %}>{{ z }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filtrovat</button>
+    <a href="{% url 'hudebnik_seznam' %}">Zrušit</a>
+</form>
+
 {% if hudebnici %}
 <table>
     <tr>

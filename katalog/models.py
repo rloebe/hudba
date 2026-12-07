@@ -1,6 +1,12 @@
 from django.db import models
 
 
+def formatovat_delku(delka):
+    minuty = delka // 60
+    sekundy = delka % 60
+    return f"{minuty}:{sekundy:02d}"
+
+
 class Hudebnik(models.Model):
     jmeno = models.CharField(max_length=100)
     zanr = models.CharField(max_length=50)
@@ -31,6 +37,4 @@ class Pisen(models.Model):
         return self.nazev
 
     def delka_formatovana(self):
-        minuty = self.delka // 60
-        sekundy = self.delka % 60
-        return f"{minuty}:{sekundy:02d}"
+        return formatovat_delku(self.delka)

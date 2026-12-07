@@ -9,12 +9,16 @@
         table { border-collapse: collapse; width: 100%; }
         th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
         .errorlist { color: red; }
+        .zprava { background: #e6f4e6; border: 1px solid #8c8; padding: 8px; }
     </style>
 </head>
 <body>
     <header>
         <h1><a href="{% url 'hudebnik_seznam' %}">Hudba</a></h1>
     </header>
+    {% for zprava in messages %}
+    <p class="zprava">{{ zprava }}</p>
+    {% endfor %}
     {% block content %}{% endblock %}
 </body>
 </html>

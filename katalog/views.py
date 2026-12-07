@@ -1,7 +1,7 @@
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import HudebnikForm
+from .forms import HudebnikForm, PisenForm
 from .models import Hudebnik
 
 
@@ -44,3 +44,18 @@ def hudebnik_smazat(request, pk):
         hudebnik.delete()
         return redirect("hudebnik_seznam")
     return render(request, "katalog/hudebnik_smazat.html", {"hudebnik": hudebnik})
+
+
+def pisen_nova(request, hudebnik_id):
+    hudebnik = get_object_or_404(Hudebnik, pk=hudebnik_id)
+    if request.method == "POST":
+        form = PisenForm(request.POST)
+        if form.is_valid():
+            pisen = form.save(commit=False)
+            pisen.hudebnik = hudebnik
+            pisen.save()
+            return redirect("hudebnik_detail", pk=hudebnik.pk)
+    else:
+        form = PisenForm()
+    nadpis = f"Nová píseň – {hudebnik.jmeno}"
+    return render(request, "katalog/pisen_form.html", {"form": form, "hudebnik": hudebnik, "nadpis": nadpis})

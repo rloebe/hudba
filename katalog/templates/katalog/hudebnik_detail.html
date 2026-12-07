@@ -12,4 +12,26 @@
     <a href="{% url 'hudebnik_upravit' hudebnik.pk %}">Upravit</a>
     <a href="{% url 'hudebnik_smazat' hudebnik.pk %}">Smazat</a>
 </p>
+
+<h3>Písně</h3>
+<p><a href="{% url 'pisen_nova' hudebnik.pk %}">Přidat píseň</a></p>
+
+{% if hudebnik.pisne.all %}
+<table>
+    <tr>
+        <th>Název</th>
+        <th>Délka</th>
+        <th>Rok vydání</th>
+    </tr>
+    {% for pisen in hudebnik.pisne.all %}
+    <tr>
+        <td>{{ pisen.nazev }}</td>
+        <td>{{ pisen.delka_formatovana }}</td>
+        <td>{{ pisen.rok_vydani }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Zatím žádné písně.</p>
+{% endif %}
 {% endblock %}

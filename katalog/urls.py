@@ -8,4 +8,5 @@ urlpatterns = [
     path("hudebnici/<int:pk>/", views.hudebnik_detail, name="hudebnik_detail"),
     path("hudebnici/<int:pk>/upravit/", views.hudebnik_upravit, name="hudebnik_upravit"),
     path("hudebnici/<int:pk>/smazat/", views.hudebnik_smazat, name="hudebnik_smazat"),
+    path("hudebnici/<int:hudebnik_id>/pisne/nova/", views.pisen_nova, name="pisen_nova"),
 ]

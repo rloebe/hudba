@@ -29,3 +29,8 @@ class Pisen(models.Model):
 
     def __str__(self):
         return self.nazev
+
+    def delka_formatovana(self):
+        minuty = self.delka // 60
+        sekundy = self.delka % 60
+        return f"{minuty}:{sekundy:02d}"

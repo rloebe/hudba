@@ -22,12 +22,17 @@
         <th>Název</th>
         <th>Délka</th>
         <th>Rok vydání</th>
+        <th></th>
     </tr>
     {% for pisen in hudebnik.pisne.all %}
     <tr>
         <td>{{ pisen.nazev }}</td>
         <td>{{ pisen.delka_formatovana }}</td>
         <td>{{ pisen.rok_vydani }}</td>
+        <td>
+            <a href="{% url 'pisen_upravit' hudebnik.pk pisen.pk %}">Upravit</a>
+            <a href="{% url 'pisen_smazat' hudebnik.pk pisen.pk %}">Smazat</a>
+        </td>
     </tr>
     {% endfor %}
 </table>

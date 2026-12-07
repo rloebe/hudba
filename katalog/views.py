@@ -2,7 +2,7 @@ from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import HudebnikForm, PisenForm
-from .models import Hudebnik
+from .models import Hudebnik, Pisen
 
 
 def hudebnik_seznam(request):
@@ -59,3 +59,26 @@ def pisen_nova(request, hudebnik_id):
         form = PisenForm()
     nadpis = f"Nová píseň – {hudebnik.jmeno}"
     return render(request, "katalog/pisen_form.html", {"form": form, "hudebnik": hudebnik, "nadpis": nadpis})
+
+
+def pisen_upravit(request, hudebnik_id, pk):
+    hudebnik = get_object_or_404(Hudebnik, pk=hudebnik_id)
+    pisen = get_object_or_404(Pisen, pk=pk, hudebnik_id=hudebnik_id)
+    if request.method == "POST":
+        form = PisenForm(request.POST, instance=pisen)
+        if form.is_valid():
+            form.save()
+            return redirect("hudebnik_detail", pk=hudebnik.pk)
+    else:
+        form = PisenForm(instance=pisen)
+    nadpis = f"Upravit píseň – {hudebnik.jmeno}"
+    return render(request, "katalog/pisen_form.html", {"form": form, "hudebnik": hudebnik, "nadpis": nadpis})
+
+
+def pisen_smazat(request, hudebnik_id, pk):
+    hudebnik = get_object_or_404(Hudebnik, pk=hudebnik_id)
+    pisen = get_object_or_404(Pisen, pk=pk, hudebnik_id=hudebnik_id)
+    if request.method == "POST":
+        pisen.delete()
+        return redirect("hudebnik_detail", pk=hudebnik.pk)
+    return render(request, "katalog/pisen_smazat.html", {"hudebnik": hudebnik, "pisen": pisen})
